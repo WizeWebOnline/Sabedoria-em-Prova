@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Sabedoria em Prova</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  
+  <style>
+    :root {
+      --color-primary: #8b7355;
+      --color-secondary: #6d5c45;
+      --color-accent: #4a6b3a;
+      --color-text: #3a2c1a;
+      --color-light: #fff8e8;
+      --color-bg: #f8f4e8;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Cardo', serif;
+      background: var(--color-bg);
+      background-image: linear-gradient(to bottom, var(--color-bg), #e8e0d0);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--color-text);
+    }
+
+    /* Container principal responsivo */
+    .main-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cabeçalho otimizado */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--color-primary);
+      padding: 12px 15px;
+      color: var(--color-light);
+      border-radius: 10px 10px 0 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .quiz-title {
+      font-family: 'Marcellus', serif;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    /* Nova barra de menu */
+    .menu-bar {
+      display: flex;
+      justify-content: flex-end;
+      background: var(--color-secondary);
+      padding: 8px 15px;
+      color: var(--color-light);
+      box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Botão do menu hambúrguer */
+    .hamburger-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      padding: 0;
+    }
+
+    .hamburger-line {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background-color: var(--color-light);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Menu dropdown */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #fffdf5;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 200px;
+      z-index: 100;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .dropdown-menu.active {
+      display: block;
+    }
+
+    .menu-item {
+      display: block;
+      width: 100%;
+      padding: 12px 15px;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: 'Cardo', serif;
+      font-size: 0.9rem;
+      color: var(--color-text);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .menu-item:hover {
+      background: rgba(139, 115, 85, 0.1);
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: rgba(139, 115, 85, 0.2);
+      margin: 0;
+    }
+
+    /* Container do quiz */
+    .quiz-container {
+      background: #fffdf5;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-content {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Elementos do quiz com tamanhos responsivos */
+    .level {
+      display: none;
+      padding: 4px 12px;
+      background: var(--color-primary);
+      color: var(--color-light);
+      border-radius: 15px;
+      font-size: clamp(0.75rem, 3vw, 0.85rem);
+      margin: 0 auto 12px;
+      font-weight: bold;
+    }
+
+    .question {
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      margin: 12px 0;
+      color: var(--color-text);
+      line-height: 1.4;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .answers {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .answers button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--color-secondary);
+      color: var(--color-light);
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Cardo', serif;
+    }
+
+    .answers button:hover {
+      background: #5a4b38;
+    }
+
+    .answers button.correct {
+      background: var(--color-accent);
+    }
+
+    .answers button.wrong {
+      background: #8c4a3a;
+    }
+
+    .verse {
+      font-style: italic;
+      padding: 12px;
+      background: #f5f0e5;
+      border-left: 3px solid var(--color-primary);
+      margin: 10px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+      color: #5e4a30;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .score {
+      font-size: clamp(1rem, 4vw, 1.1rem);
+      margin: 10px 0;
+      color: var(--color-accent);
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .next-btn {
+      margin: 8px auto 0;
+      padding: 10px 20px;
+      background: var(--color-secondary);
+      color: var(--color-light);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
+      font-family: 'Cardo', serif;
+      transition: all 0.2s;
+      width: auto;
+    }
+
+    .next-btn:hover {
+      background: #5a4b38;
+    }
+
+    .footer {
+      margin-top: auto;
+      padding: 10px 15px;
+      font-size: clamp(0.7rem, 3vw, 0.8rem);
+      color: var(--color-primary);
+      text-align: center;
+    }
+
+    /* Modal de Ajuda */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .modal-content {
+      background: #fffdf5;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 450px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--color-primary);
+    }
+
+    .modal h2 {
+      font-family: 'Marcellus', serif;
+      color: var(--color-text);
+      margin-bottom: 15px;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      text-align: center;
+    }
+
+    .modal p {
+      margin-bottom: 10px;
+      line-height: 1.5;
+      color: #5e4a30;
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
+    }
+
+    /* Botão de instalação */
+    #installBtn {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: var(--color-secondary);
+      color: var(--color-light);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50px;
+      font-size: clamp(0.75rem, 3vw, 0.85rem);
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      z-index: 1000;
+      font-family: 'Cardo', serif;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    #installBtn:hover {
+      background: #5a4b38;
+    }
+
+    /* Melhorias para telas maiores */
+    @media (min-width: 768px) {
+      body {
+        padding: 20px;
+      }
+      
+      .quiz-header {
+        padding: 15px 20px;
+      }
+      
+      .menu-bar {
+        padding: 10px 20px;
+      }
+      
+      .quiz-content {
+        padding: 20px;
+      }
+      
+      .answers {
+        gap: 10px;
+      }
+    }
+
+    /* Garantir que o conteúdo não fique muito esticado em telas muito altas */
+    @media (min-height: 800px) {
+      .quiz-container {
+        justify-content: center;
+      }
+    }
+
+    /* Estilos para o dicionário */
+    .dictionary-container {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .dictionary-item {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(139, 115, 85, 0.2);
+    }
+
+    .dictionary-item:last-child {
+      border-bottom: none;
+    }
+
+    .dictionary-term {
+      font-weight: bold;
+      color: var(--color-primary);
+      margin-bottom: 5px;
+    }
+
+    .dictionary-definition {
+      color: #5e4a30;
+      line-height: 1.4;
+    }
+
+    /* Estilos para o player de áudio */
+    .audio-player {
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .audio-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .audio-btn {
+      background: var(--color-primary);
+      color: var(--color-light);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1.2rem;
+    }
+
+    .audio-btn:hover {
+      background: var(--color-secondary);
+    }
+
+    .audio-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .audio-progress {
+      flex: 1;
+      max-width: 200px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e0d6c2;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background: var(--color-accent);
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    .audio-time {
+      font-size: 0.9rem;
+      color: var(--color-text);
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .audio-title {
+      font-weight: bold;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .audio-verse {
+      font-style: italic;
+      color: #5e4a30;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    /* Estilos para o Sistema de Progresso */
+    .progress-container {
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .level-info {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: var(--color-light);
+      border-radius: 10px;
+    }
+
+    .level-title {
+      font-family: 'Marcellus', serif;
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+
+    .level-progress {
+      margin: 10px 0;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--color-light);
+      border-radius: 6px;
+      transition: width 0.5s ease;
+    }
+
+    .xp-info {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .achievement-card {
+      background: #f8f4e8;
+      border: 2px solid var(--color-primary);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .achievement-card.locked {
+      opacity: 0.5;
+      border-color: #cccccc;
+    }
+
+    .achievement-card.unlocked {
+      border-color: var(--color-accent);
+      box-shadow: 0 4px 8px rgba(74, 107, 58, 0.2);
+    }
+
+    .achievement-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .achievement-name {
+      font-weight: bold;
+      color: var(--color-primary);
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+    }
+
+    .achievement-desc {
+      font-size: 0.75rem;
+      color: #5e4a30;
+      line-height: 1.3;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: #f5f0e5;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--color-accent);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-text);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <!-- Cabeçalho integrado e responsivo -->
+    <div class="quiz-header">
+      <h1 class="quiz-title">Sabedoria em Prova</h1>
+    </div>
+    
+    <!-- Nova barra de menu com hambúrguer -->
+    <div class="menu-bar">
+      <div class="menu-wrapper" style="position: relative;">
+        <button class="hamburger-btn" id="hamburgerBtn">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <button class="menu-item" id="introBtn">Introdução ao Livro</button>
+          <hr class="menu-divider">
+          <button class="menu-item" id="dictionaryBtn">Dicionário</button>
+          <hr class="menu-divider">
+          <button class="menu-item" id="audioBtn">Provérbios em Áudio</button>
+          <hr class="menu-divider">
+          <button class="menu-item" id="progressBtn">Meu Progresso</button>
+          <hr class="menu-divider">
+          <button class="menu-item" id="downloadBtn">Devociocional PDF</button>
+          <hr class="menu-divider">
+          <button class="menu-item" id="menuHelpBtn">Ajuda</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Container do quiz com layout flexível -->
+    <div class="quiz-container">
+      <div class="quiz-content">
+        
+        <div class="level" id="level"></div>
+        <div class="question" id="question">Carregando...</div>
+        <div class="answers" id="answers"></div>
+        <div class="verse" id="verse"></div>
+        <div class="score" id="score"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">Próxima</button>
+        <div class="footer">
+          <p>Desenvolvido por Roger Bastos - WizeWeb</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Ajuda -->
+  <div class="modal" id="helpModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <h2>Como Jogar</h2>
+      <p>1. Você responderá perguntas sobre os Provérbios bíblicos</p>
+      <p>2. Cada pergunta tem 4 opções - apenas uma está correta</p>
+      <p>3. Ao responder, verá se acertou e o versículo correspondente</p>
+      <p>4. Clique em "Próxima" para continuar</p>
+      <p>5. No final, verá sua pontuação e poderá jogar novamente</p>
+      <p style="text-align: center; margin-top: 15px; font-style: italic;">"O temor do Senhor é o princípio da sabedoria" - Provérbios 1:7</p>
+    </div>
+  </div>
+
+  <!-- Modal de Introdução ao Livro -->
+  <div class="modal" id="introModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeIntroModal">&times;</span>
+      <h2>Introdução ao Livro de Provérbios</h2>
+      <p>O livro de Provérbios é uma coleção de sabedoria prática para a vida diária, atribuída principalmente ao rei Salomão, filho de Davi.</p>
+      <p>Seu propósito é ensinar sabedoria, disciplina e entendimento, ajudando as pessoas a viverem de forma justa, correta e equilibrada.</p>
+      <p>Os temas principais incluem:</p>
+      <p>• O valor da sabedoria e do temor a Deus</p>
+      <p>• Conselhos sobre relacionamentos, trabalho e finanças</p>
+      <p>• Contrastes entre o justo e o ímpio, o sábio e o tolo</p>
+      <p>• A importância da integridade, honestidade e humildade</p>
+      <p style="text-align: center; margin-top: 15px; font-style: italic;">"O temor do Senhor é o princípio do conhecimento; os loucos desprezam a sabedoria e a instrução." - Provérbios 1:7</p>
+    </div>
+  </div>
+
+  <!-- Modal do Dicionário -->
+  <div class="modal" id="dictionaryModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeDictionaryModal">&times;</span>
+      <h2>Dicionário de Provérbios</h2>
+      <div class="dictionary-container">
+        <div class="dictionary-item">
+          <div class="dictionary-term">Sabedoria</div>
+          <div class="dictionary-definition">Conhecimento prático e discernimento para viver de acordo com os princípios divinos. É mais valiosa que riquezas materiais (Provérbios 3:13-15).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Temor do Senhor</div>
+          <div class="dictionary-definition">Respeito reverente, obediência e submissão a Deus, reconhecendo Sua soberania. É o princípio da sabedoria (Provérbios 1:7).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Insensato</div>
+          <div class="dictionary-definition">Pessoa que rejeita a correção e age sem sabedoria, seguindo seus próprios caminhos em vez dos princípios divinos (Provérbios 1:7).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Justo</div>
+          <div class="dictionary-definition">Aquele que vive em retidão, seguindo os caminhos de Deus e praticando a justiça em seus relacionamentos (Provérbios 10:3).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Ímpio</div>
+          <div class="dictionary-definition">Pessoa que vive em desobediência aos princípios divinos, praticando a injustiça e rejeitando a sabedoria (Provérbios 10:27).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Prudência</div>
+          <div class="dictionary-definition">Capacidade de agir com cautela e discernimento, considerando as consequências antes de tomar decisões (Provérbios 1:4).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Disciplina</div>
+          <div class="dictionary-definition">Instrução, correção e treinamento que levam ao crescimento moral e espiritual, aceitando a repreensão (Provérbios 3:11).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Entendimento</div>
+          <div class="dictionary-definition">Capacidade de compreender princípios espirituais e aplicá-los nas situações da vida, discernindo entre o certo e o errado (Provérbios 2:2-5).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Soberba</div>
+          <div class="dictionary-definition">Orgulho excessivo e arrogância que leva à queda, pois precede a ruína (Provérbios 16:18).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Humildade</div>
+          <div class="dictionary-definition">Virtude de reconhecer nossas limitações e depender de Deus, sendo ensinável e receptivo à correção (Provérbios 15:33).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Diligência</div>
+          <div class="dictionary-definition">Aplicação cuidadosa e persistente no trabalho, opondo-se à preguiça e produzindo prosperidade (Provérbios 10:4).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Preguiça</div>
+          <div class="dictionary-definition">Falta de disposição para o trabalho, que leva à pobreza e à ruína (Provérbios 6:6-11).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Integridade</div>
+          <div class="dictionary-definition">Qualidade de ser honesto e ter princípios morais sólidos, mantendo-se fiel à verdade em todas as circunstâncias (Provérbios 11:3).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Retidão</div>
+          <div class="dictionary-definition">Conduta moralmente correta e justa, em conformidade com os padrões divinos (Provérbios 11:5).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Misericórdia</div>
+          <div class="dictionary-definition">Compaixão e bondade demonstradas aos necessitados, especialmente aos pobres e oprimidos (Provérbios 14:21).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Verdade</div>
+          <div class="dictionary-definition">Conformidade com a realidade e fidelidade aos fatos, sendo essencial para relacionamentos saudáveis (Provérbios 12:19).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Mentira</div>
+          <div class="dictionary-definition">Falsidade e engano que Deus abomina, trazendo destruição para quem a pratica (Provérbios 12:22).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Ira</div>
+          <div class="dictionary-definition">Raiva intensa e descontrolada que causa problemas, sendo melhor substituída pela paciência (Provérbios 14:29).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Paciência</div>
+          <div class="dictionary-definition">Capacidade de suportar dificuldades sem se irritar, demonstrando autocontrole e longanimidade (Provérbios 14:29).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Inveja</div>
+          <div class="dictionary-definition">Sentimento de cobiça pelo que outros possuem, que corrói a pessoa por dentro como podridão (Provérbios 14:30).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Contentamento</div>
+          <div class="dictionary-definition">Estado de satisfação com o que se tem, evitando a cobiça e valorizando a simplicidade (Provérbios 15:16).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Generosidade</div>
+          <div class="dictionary-definition">Disposição para compartilhar recursos com os necessitados, sendo recompensada por Deus (Provérbios 11:25).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Avareza</div>
+          <div class="dictionary-definition">Apego excessivo ao dinheiro e posses, que impede a generosidade e traz infelicidade (Provérbios 11:24).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Castigo</div>
+          <div class="dictionary-definition">Correção aplicada para promover o crescimento e evitar comportamentos destrutivos (Provérbios 13:24).</div>
+        </div>
+        <div class="dictionary-item">
+          <div class="dictionary-term">Bondade</div>
+          <div class="dictionary-definition">Qualidade de ser benevolente e compassivo, demonstrando amor prático ao próximo (Provérbios 11:17).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Provérbios em Áudio -->
+  <div class="modal" id="audioModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeAudioModal">&times;</span>
+      <h2>Provérbios em Áudio</h2>
+      
+      <div class="audio-player">
+        <div class="audio-title" id="audioTitle">Provérbios 1:7 - O Princípio da Sabedoria</div>
+        <div class="audio-verse" id="audioVerse">"O temor do Senhor é o princípio do conhecimento, mas os insensatos desprezam a sabedoria e a disciplina."</div>
+        
+        <div class="audio-controls">
+          <button class="audio-btn" id="audioPrevBtn" disabled>⏮</button>
+          <button class="audio-btn" id="audioPlayBtn">▶</button>
+          <button class="audio-btn" id="audioNextBtn">⏭</button>
+        </div>
+        
+        <div class="audio-controls">
+          <div class="audio-time" id="currentTime">0:00</div>
+          <div class="audio-progress">
+            <div class="progress-bar">
+              <div class="progress" id="progress"></div>
+            </div>
+          </div>
+          <div class="audio-time" id="duration">0:00</div>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 20px;">
+        <p style="font-style: italic; color: var(--color-primary);">Ouça a sabedoria dos Provérbios enquanto medita</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Progresso e Conquistas -->
+  <div class="modal" id="progressModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeProgressModal">&times;</span>
+      <h2>Meu Progresso na Sabedoria</h2>
+      
+      <div class="progress-container">
+        <div class="level-info">
+          <div class="level-title" id="currentLevel">Aprendiz da Sabedoria</div>
+          <div class="level-progress">
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="levelProgressBar"></div>
+            </div>
+          </div>
+          <div class="xp-info" id="xpInfo">50/100 XP para o próximo nível</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalQuizzes">0</div>
+            <div class="stat-label">Quizzes Concluídos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalCorrect">0</div>
+            <div class="stat-label">Respostas Corretas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="accuracyRate">0%</div>
+            <div class="stat-label">Taxa de Acerto</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalXP">0</div>
+            <div class="stat-label">XP Total</div>
+          </div>
+        </div>
+
+        <h3 style="text-align: center; margin: 25px 0 15px 0; color: var(--color-primary);">Conquistas</h3>
+        <div class="achievements-grid" id="achievementsGrid">
+          <!-- As conquistas serão inseridas aqui via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="installBtn">Instalar App</button>
+
+  <script>
+    // Controle do Menu Hambúrguer
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+
+    hamburgerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle('active');
+    });
+
+    // Fechar o menu ao clicar fora
+    document.addEventListener('click', () => {
+      dropdownMenu.classList.remove('active');
+    });
+
+    // Controle do Modal de Ajuda
+    const helpModal = document.getElementById('helpModal');
+    const menuHelpBtn = document.getElementById('menuHelpBtn');
+    const closeModal = document.getElementById('closeModal');
+
+    // Controle do Modal de Introdução
+    const introModal = document.getElementById('introModal');
+    const introBtn = document.getElementById('introBtn');
+    const closeIntroModal = document.getElementById('closeIntroModal');
+
+    // Controle do Modal do Dicionário
+    const dictionaryModal = document.getElementById('dictionaryModal');
+    const dictionaryBtn = document.getElementById('dictionaryBtn');
+    const closeDictionaryModal = document.getElementById('closeDictionaryModal');
+
+    // Controle do Modal de Áudio
+    const audioModal = document.getElementById('audioModal');
+    const audioBtn = document.getElementById('audioBtn');
+    const closeAudioModal = document.getElementById('closeAudioModal');
+
+    // Controle do Modal de Progresso
+    const progressModal = document.getElementById('progressModal');
+    const progressBtn = document.getElementById('progressBtn');
+    const closeProgressModal = document.getElementById('closeProgressModal');
+
+    // Controle do Botão de Download
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    // Função para abrir o modal de ajuda
+    function openHelpModal() {
+      helpModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      dropdownMenu.classList.remove('active');
+    }
+
+    // Função para abrir o modal de introdução
+    function openIntroModal() {
+      introModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      dropdownMenu.classList.remove('active');
+    }
+
+    // Função para abrir o modal do dicionário
+    function openDictionaryModal() {
+      dictionaryModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      dropdownMenu.classList.remove('active');
+    }
+
+    // Função para abrir o modal de áudio
+    function openAudioModal() {
+      audioModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      dropdownMenu.classList.remove('active');
+    }
+
+    // Função para abrir o modal de progresso
+    function openProgressModal() {
+      progressModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      dropdownMenu.classList.remove('active');
+      updateProgressDisplay();
+    }
+
+    // Função para fechar qualquer modal
+    function closeAnyModal() {
+      helpModal.style.display = 'none';
+      introModal.style.display = 'none';
+      dictionaryModal.style.display = 'none';
+      audioModal.style.display = 'none';
+      progressModal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Função para download do PDF - CORRIGIDA para GitHub Pages
+    function downloadPDF() {
+      // Usar caminho relativo confiável que funciona em ambos os ambientes
+      const pdfUrl = './pdf/31-dias-de-sabedoria-com-proverbios.pdf';
+      const link = document.createElement('a');
+      link.href = pdfUrl;
+      link.download = '31-dias-de-sabedoria-com-proverbios.pdf';
+      
+      // Adicionar tratamento de erro para melhor experiência do usuário
+      link.onerror = function() {
+        console.error('Erro ao carregar o PDF. Verifique se o arquivo existe em:', pdfUrl);
+        alert('Desculpe, o arquivo PDF não pôde ser encontrado. Verifique a conexão ou tente novamente mais tarde.');
+      };
+      
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      dropdownMenu.classList.remove('active');
+    }
+
+    // Event listeners para os botões do menu
+    menuHelpBtn.addEventListener('click', openHelpModal);
+    introBtn.addEventListener('click', openIntroModal);
+    dictionaryBtn.addEventListener('click', openDictionaryModal);
+    audioBtn.addEventListener('click', openAudioModal);
+    progressBtn.addEventListener('click', openProgressModal);
+    downloadBtn.addEventListener('click', downloadPDF);
+
+    // Event listeners para fechar os modais
+    closeModal.addEventListener('click', closeAnyModal);
+    closeIntroModal.addEventListener('click', closeAnyModal);
+    closeDictionaryModal.addEventListener('click', closeAnyModal);
+    closeAudioModal.addEventListener('click', closeAnyModal);
+    closeProgressModal.addEventListener('click', closeAnyModal);
+
+    window.addEventListener('click', (e) => {
+      if (e.target === helpModal || e.target === introModal || e.target === dictionaryModal || e.target === audioModal || e.target === progressModal) {
+        closeAnyModal();
+      }
+    });
+
+    // Sistema de Áudio
+    const audioTracks = [
+      {
+        title: "Provérbios 1:7 - O Princípio da Sabedoria",
+        verse: "\"O temor do Senhor é o princípio do conhecimento, mas os insensatos desprezam a sabedoria e a disciplina.\"",
+        audioUrl: "./audio/cap1.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Provérbios 3:5-6 - Confiança no Senhor",
+        verse: "\"Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento; reconheça o Senhor em todos os seus caminhos, e ele endireitará as suas veredas.\"",
+        audioUrl: "./audio/cap2.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Provérbios 4:23 - Guarde seu Coração",
+        verse: "\"Acima de tudo, guarde o seu coração, pois dele depende toda a sua vida.\"",
+        audioUrl: "./audio/cap3.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap4",
+        verse: "\"Capitulo 4.\"",
+        audioUrl: "./audio/cap4.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap5",
+        verse: "\"Capitulo 5.\"",
+        audioUrl: "./audio/cap5.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap6",
+        verse: "\"Capitulo 6.\"",
+        audioUrl: "./audio/cap6.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap7",
+        verse: "\"Capitulo 7.\"",
+        audioUrl: "./audio/cap7.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap8",
+        verse: "\"Capitulo 8.\"",
+        audioUrl: "./audio/cap8.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap9",
+        verse: "\"Capitulo 9.\"",
+        audioUrl: "./audio/cap9.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap10",
+        verse: "\"Capitulo 10.\"",
+        audioUrl: "./audio/cap10.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap11",
+        verse: "\"Capitulo 11.\"",
+        audioUrl: "./audio/cap11.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap12",
+        verse: "\"Capitulo 12.\"",
+        audioUrl: "./audio/cap12.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap13",
+        verse: "\"Capitulo 13.\"",
+        audioUrl: "./audio/cap13.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap14",
+        verse: "\"Capitulo 14.\"",
+        audioUrl: "./audio/cap14.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap15",
+        verse: "\"Capitulo 15.\"",
+        audioUrl: "./audio/cap15.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap16",
+        verse: "\"Capitulo 16.\"",
+        audioUrl: "./audio/cap16.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap17",
+        verse: "\"Capitulo 17.\"",
+        audioUrl: "./audio/cap17.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap18",
+        verse: "\"Capitulo 18.\"",
+        audioUrl: "./audio/cap18.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap19",
+        verse: "\"Capitulo 19.\"",
+        audioUrl: "./audio/cap19.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap20",
+        verse: "\"Capitulo 20.\"",
+        audioUrl: "./audio/cap20.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap21",
+        verse: "\"Capitulo 21.\"",
+        audioUrl: "./audio/cap21.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap22",
+        verse: "\"Capitulo 22.\"",
+        audioUrl: "./audio/cap22.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap23",
+        verse: "\"Capitulo 23.\"",
+        audioUrl: "./audio/cap23.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap24",
+        verse: "\"Capitulo 24.\"",
+        audioUrl: "./audio/cap24.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap25",
+        verse: "\"Capitulo 25.\"",
+        audioUrl: "./audio/cap25.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap26",
+        verse: "\"Capitulo 26.\"",
+        audioUrl: "./audio/cap26.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap27",
+        verse: "\"Capitulo 27.\"",
+        audioUrl: "./audio/cap27.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap28",
+        verse: "\"Capitulo 28.\"",
+        audioUrl: "./audio/cap28.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap29",
+        verse: "\"Capitulo 29.\"",
+        audioUrl: "./audio/cap29.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap30",
+        verse: "\"Capitulo 30.\"",
+        audioUrl: "./audio/cap30.mp3" // Áudio de exemplo
+      },
+      {
+        title: "Cap31",
+        verse: "\"Capitulo 31.\"",
+        audioUrl: "./audio/cap31.mp3" // Áudio de exemplo
+      },
+      
+    ];
+
+    let currentTrack = 0;
+    let isPlaying = false;
+    let audio = new Audio();
+
+    // Elementos do player de áudio
+    const playBtn = document.getElementById('audioPlayBtn');
+    const prevBtn = document.getElementById('audioPrevBtn');
+    const nextBtn = document.getElementById('audioNextBtn');
+    const progress = document.getElementById('progress');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const audioTitle = document.getElementById('audioTitle');
+    const audioVerse = document.getElementById('audioVerse');
+
+    // Carregar a primeira faixa
+    loadTrack(currentTrack);
+
+    function loadTrack(index) {
+      audio.src = audioTracks[index].audioUrl;
+      audioTitle.textContent = audioTracks[index].title;
+      audioVerse.textContent = audioTracks[index].verse;
+      
+      audio.addEventListener('loadedmetadata', () => {
+        durationEl.textContent = formatTime(audio.duration);
+      });
+      
+      audio.addEventListener('timeupdate', updateProgress);
+      audio.addEventListener('ended', nextTrack);
+      
+      // Atualizar estado dos botões
+       prevBtn.disabled = index === 0;
+       nextBtn.disabled = index === audioTracks.length - 1;
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        pauseAudio();
+      } else {
+        playAudio();
+      }
+    }
+
+    function playAudio() {
+      isPlaying = true;
+      playBtn.innerHTML = '⏸';
+      audio.play();
+    }
+
+    function pauseAudio() {
+      isPlaying = false;
+      playBtn.innerHTML = '▶';
+      audio.pause();
+    }
+
+    function nextTrack() {
+      currentTrack = (currentTrack + 1) % audioTracks.length;
+      loadTrack(currentTrack);
+      if (isPlaying) {
+        playAudio();
+      }
+    }
+
+    function prevTrack() {
+      currentTrack = (currentTrack + 1) % audioTracks.length;
+      loadTrack(currentTrack);
+      if (isPlaying) {
+        playAudio();
+      }
+    }
+
+    function updateProgress() {
+      const { currentTime, duration } = audio;
+      const progressPercent = (currentTime / duration) * 100;
+      progress.style.width = `${progressPercent}%`;
+      currentTimeEl.textContent = formatTime(currentTime);
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function prevTrack() {
+     currentTrack = (currentTrack - 1 + audioTracks.length) % audioTracks.length;
+     loadTrack(currentTrack);
+     if (isPlaying) {
+     playAudio();
+  }
+}
+
+    // Event listeners para os controles de áudio
+    playBtn.addEventListener('click', playPause);
+    nextBtn.addEventListener('click', nextTrack);
+    prevBtn.addEventListener('click', prevTrack);
+
+    // Sistema de Progresso e Conquistas
+    const userProgress = JSON.parse(localStorage.getItem('userProgress')) || {
+      totalQuizzes: 0,
+      totalCorrect: 0,
+      totalXP: 0,
+      level: 1,
+      currentXP: 0,
+      achievements: {
+        firstQuiz: false,
+        perfectScore: false,
+        wisdomSeeker: false,
+        proverbsMaster: false,
+        consistentLearner: false
+      }
+    };
+
+    const levelSystem = [
+      { level: 1, name: "Aprendiz da Sabedoria", xpRequired: 0 },
+      { level: 2, name: "Estudante Dedicado", xpRequired: 100 },
+      { level: 3, name: "Conhecedor da Verdade", xpRequired: 250 },
+      { level: 4, name: "Sábio em Crescimento", xpRequired: 500 },
+      { level: 5, name: "Mestre dos Provérbios", xpRequired: 1000 }
+    ];
+
+    const achievements = [
+      {
+        id: "firstQuiz",
+        name: "Primeiros Passos",
+        description: "Complete seu primeiro quiz",
+        icon: "📖",
+        condition: (progress) => progress.totalQuizzes >= 1
+      },
+      {
+        id: "perfectScore",
+        name: "Perfeição Divina",
+        description: "Acertar todas as questões de um quiz",
+        icon: "⭐",
+        condition: (progress) => progress.perfectScores >= 1
+      },
+      {
+        id: "wisdomSeeker",
+        name: "Buscador da Sabedoria",
+        description: "Alcance o nível 3",
+        icon: "🔍",
+        condition: (progress) => progress.level >= 3
+      },
+      {
+        id: "proverbsMaster",
+        name: "Mestre dos Provérbios",
+        description: "Alcance o nível 5",
+        icon: "👑",
+        condition: (progress) => progress.level >= 5
+      },
+      {
+        id: "consistentLearner",
+        name: "Aprendiz Consistente",
+        description: "Complete 5 quizzes",
+        icon: "📚",
+        condition: (progress) => progress.totalQuizzes >= 5
+      }
+    ];
+
+    function addXP(amount) {
+      userProgress.totalXP += amount;
+      userProgress.currentXP += amount;
+      
+      // Verificar se subiu de nível
+      const currentLevelInfo = levelSystem[userProgress.level - 1];
+      const nextLevelInfo = levelSystem[userProgress.level];
+      
+      if (nextLevelInfo && userProgress.currentXP >= nextLevelInfo.xpRequired) {
+        userProgress.level++;
+        userProgress.currentXP = userProgress.currentXP - nextLevelInfo.xpRequired;
+        showLevelUpMessage(nextLevelInfo.name);
+      }
+      
+      saveProgress();
+    }
+
+    function updateQuizStats(correctAnswers, totalQuestions) {
+      userProgress.totalQuizzes++;
+      userProgress.totalCorrect += correctAnswers;
+      
+      // Adicionar XP baseado no desempenho
+      const accuracy = correctAnswers / totalQuestions;
+      let xpEarned = 0;
+      
+      if (accuracy === 1) {
+        xpEarned = 50; // Pontuação perfeita
+        userProgress.perfectScores = (userProgress.perfectScores || 0) + 1;
+      } else if (accuracy >= 0.8) {
+        xpEarned = 30; // Excelente
+      } else if (accuracy >= 0.6) {
+        xpEarned = 20; // Bom
+      } else {
+        xpEarned = 10; // Participação
+      }
+      
+      addXP(xpEarned);
+      checkAchievements();
+    }
+
+    function checkAchievements() {
+      let newAchievements = [];
+      
+      achievements.forEach(achievement => {
+        if (!userProgress.achievements[achievement.id] && achievement.condition(userProgress)) {
+          userProgress.achievements[achievement.id] = true;
+          newAchievements.push(achievement);
+        }
+      });
+      
+      if (newAchievements.length > 0) {
+        showAchievementUnlocked(newAchievements);
+      }
+      
+      saveProgress();
+    }
+
+    function showLevelUpMessage(levelName) {
+      // Em uma implementação completa, isso mostraria uma mensagem animada
+      console.log(`🎉 Parabéns! Você alcançou o nível: ${levelName}`);
+    }
+
+    function showAchievementUnlocked(newAchievements) {
+      // Em uma implementação completa, isso mostraria as conquistas desbloqueadas
+      newAchievements.forEach(achievement => {
+        console.log(`🏆 Conquista desbloqueada: ${achievement.name}`);
+      });
+    }
+
+    function updateProgressDisplay() {
+      const currentLevelInfo = levelSystem[userProgress.level - 1];
+      const nextLevelInfo = levelSystem[userProgress.level];
+      
+      // Atualizar informações do nível
+      document.getElementById('currentLevel').textContent = currentLevelInfo.name;
+      
+      // Atualizar barra de progresso
+      const progressBar = document.getElementById('levelProgressBar');
+      if (nextLevelInfo) {
+        const xpForNextLevel = nextLevelInfo.xpRequired - currentLevelInfo.xpRequired;
+        const progressPercent = (userProgress.currentXP / xpForNextLevel) * 100;
+        progressBar.style.width = `${progressPercent}%`;
+        document.getElementById('xpInfo').textContent = 
+          `${userProgress.currentXP}/${xpForNextLevel} XP para o próximo nível`;
+      } else {
+        progressBar.style.width = '100%';
+        document.getElementById('xpInfo').textContent = 'Nível máximo alcançado!';
+      }
+      
+      // Atualizar estatísticas
+      document.getElementById('totalQuizzes').textContent = userProgress.totalQuizzes;
+      document.getElementById('totalCorrect').textContent = userProgress.totalCorrect;
+      const accuracy = userProgress.totalQuizzes > 0 ? 
+        Math.round((userProgress.totalCorrect / (userProgress.totalQuizzes * questions.length)) * 100) : 0;
+      document.getElementById('accuracyRate').textContent = `${accuracy}%`;
+      document.getElementById('totalXP').textContent = userProgress.totalXP;
+      
+      // Atualizar conquistas
+      const achievementsGrid = document.getElementById('achievementsGrid');
+      achievementsGrid.innerHTML = '';
+      
+      achievements.forEach(achievement => {
+        const isUnlocked = userProgress.achievements[achievement.id];
+        const achievementCard = document.createElement('div');
+        achievementCard.className = `achievement-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+        
+        achievementCard.innerHTML = `
+          <div class="achievement-icon">${achievement.icon}</div>
+          <div class="achievement-name">${achievement.name}</div>
+          <div class="achievement-desc">${achievement.description}</div>
+        `;
+        
+        achievementsGrid.appendChild(achievementCard);
+      });
+    }
+
+    function saveProgress() {
+      localStorage.setItem('userProgress', JSON.stringify(userProgress));
+    }
+
+    // Código do jogo
+    const questions = [
+      {
+        level: "Fácil",
+        question: "Segundo Provérbios 3:5, o que devemos fazer com todo o nosso coração?",
+        options: ["Confiar no Senhor", "Buscar riquezas", "Seguir nossos desejos", "Ajudar os outros"],
+        answer: "Confiar no Senhor",
+        verse: "\"Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento.\" – Provérbios 3:5"
+      },
+      {
+        level: "Fácil",
+        question: "Segundo Provérbios 1:7, qual é o princípio do conhecimento?",
+        options: ["Estudar muito", "O temor do Senhor", "A riqueza material", "A sabedoria humana"],
+        answer: "O temor do Senhor",
+        verse: "\"O temor do Senhor é o princípio do conhecimento, mas os insensatos desprezam a sabedoria e a disciplina.\" – Provérbios 1:7"
+      },
+      {
+        level: "Fácil",
+        question: "Segundo Provérbios 15:1, o que a resposta branda faz?",
+        options: ["Afasta o mal", "Desfaz a ira", "Atrai riquezas", "Causa confusão"],
+        answer: "Desfaz a ira",
+        verse: "\"A resposta branda desvia o furor, mas a palavra dura suscita a ira.\" – Provérbios 15:1"
+      },
+      {
+        level: "Fácil",
+        question: "O que Provérbios 16:18 diz que vem antes da queda?",
+        options: ["A preguiça", "A riqueza", "A soberba", "A mentira"],
+        answer: "A soberba",
+        verse: "\"A soberba precede a ruína, e a altivez do espírito precede a queda.\" – Provérbios 16:18"
+      },
+      {
+        level: "Fácil",
+        question: "Segundo Provérbios 22:6, como devemos educar uma criança?",
+        options: ["Com rigidez", "No caminho em que deve andar", "Com muitos presentes", "Na liberdade total"],
+        answer: "No caminho em que deve andar",
+        verse: "\"Ensina a criança no caminho em que deve andar, e ainda quando for velho não se desviará dele.\" – Provérbios 22:6"
+      },
+      {
+        level: "Fácil",
+        question: "O que Provérbios 10:4 diz que as mãos diligentes trazem?",
+        options: ["Fama", "Riqueza", "Fadiga", "Problemas"],
+        answer: "Riqueza",
+        verse: "\"O que trabalha com mão displicente empobrece, mas a mão dos diligentes enriquece.\" – Provérbios 10:4"
+      },
+      {
+        level: "Fácil",
+        question: "Segundo Provérbios 17:22, o que o coração alegre funciona como?",
+        options: ["Remédio", "Energia", "Sabedoria", "Fortalecimento"],
+        answer: "Remédio",
+        verse: "\"O coração alegre é bom remédio, mas o espírito abatido seca os ossos.\" – Provérbios 17:22"
+      },
+      {
+        level: "Fácil",
+        question: "O que Provérbios 28:13 diz que acontece com quem confessa seus pecados?",
+        options: ["Será punido", "Será rico", "Será perdoado", "Será esquecido"],
+        answer: "Será perdoado",
+        verse: "\"O que encobre as suas transgressões nunca prosperará; mas o que as confessa e deixa alcançará misericórdia.\" – Provérbios 28:13"
+      },
+      {
+        level: "Fácil",
+        question: "Segundo Provérbios 14:30, o que é para o corpo a vida tranquila?",
+        options: ["Fadiga", "Fraqueza", "Vida", "Problema"],
+        answer: "Vida",
+        verse: "\"O coração tranquilo é vida para o corpo, mas a inveja é podridão para os ossos.\" – Provérbios 14:30"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('level').textContent = '';
+      document.getElementById('question').textContent = q.question;
+      document.getElementById('verse').textContent = '';
+      document.getElementById('score').textContent = '';
+      
+      const answersContainer = document.getElementById('answers');
+      answersContainer.innerHTML = '';
+      
+      q.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        answersContainer.appendChild(btn);
+      });
+      
+      document.getElementById('nextBtn').style.display = 'none';
+    }
+
+    function checkAnswer(selected) {
+      const q = questions[currentQuestion];
+      const correct = q.answer;
+      const buttons = document.querySelectorAll('.answers button');
+      
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correct) {
+          btn.classList.add('correct');
+        } else if (btn.textContent === selected) {
+          btn.classList.add('wrong');
+        }
+      });
+      
+      document.getElementById('verse').textContent = q.verse;
+      if (selected === correct) score++;
+      document.getElementById('nextBtn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        const buttons = document.querySelectorAll('.answers button');
+        buttons.forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove('correct', 'wrong');
+        });
+        loadQuestion();
+      } else {
+        showScore();
+      }
+    }
+
+    function showScore() {
+      document.getElementById('question').textContent = "Fim do Quiz!";
+      document.getElementById('level').textContent = "";
+      document.getElementById('answers').innerHTML = '';
+      document.getElementById('verse').textContent = '';
+      document.getElementById('score').textContent = `Você acertou ${score} de ${questions.length} perguntas.`;
+      document.getElementById('nextBtn').style.display = 'none';
+      
+      // Atualizar progresso do usuário
+      updateQuizStats(score, questions.length);
+      
+      const restartBtn = document.createElement('button');
+      restartBtn.textContent = 'Jogar Novamente';
+      restartBtn.className = 'next-btn';
+      restartBtn.onclick = restartQuiz;
+      document.getElementById('answers').appendChild(restartBtn);
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      loadQuestion();
+    }
+
+    // PWA Installation
+    if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => console.log('Service Worker registrado', reg))
+          .catch(err => console.error('Erro no Service Worker', err));
+      });
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      installBtn.style.display = 'none';
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          console.log('Usuário aceitou a instalação');
+        } else {
+          console.log('Usuário rejeitou a instalação');
+        }
+        deferredPrompt = null;
+      }
+    });
+
+    // Iniciar o jogo
+    loadQuestion();
+  </script>
+</body>
+</html>
